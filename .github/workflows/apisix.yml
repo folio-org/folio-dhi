@@ -1,0 +1,20 @@
+name: apisix-3
+on:
+  schedule:
+    - cron: '22 3 * * *'
+  workflow_dispatch:
+jobs:
+  job:
+    runs-on: ubuntu-26.04-arm
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/mirror-dhi
+        with:
+          dhi-tag: 'apisix:3'
+          docker-tag: 'folioci/apisix:3'
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
