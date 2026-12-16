@@ -1,0 +1,16 @@
+name: enable-workflows
+on:
+  schedule:
+    - cron: '41 4 * * 0'
+  workflow_dispatch:
+jobs:
+  job:
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+    steps:
+      # GitHub disables scheduled workflows after 60 days of repo inactivity
+      # enabling an enabled workflow is activity re-starting the 60 days
+      - run: gh api -X PUT "repos/folio-org/folio-dhi/actions/workflows/enable-workflows.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
